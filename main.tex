@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The exact grid threshold for embeddings into lp}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\title{The exact grid threshold for embeddings into $\ell_p$}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integer $\alpha\ge2$, how many points per axis force a grid in
+$\ell_\infty^n$ to require $p$ of order $\log n$ for an embedding into
+$\ell_p$ with distortion strictly less than $\alpha$?
+We prove that the first such grid has $\alpha+2$ points per axis.
+This answers Question~12 of Eskenazis, Mendel and Naor.
+More generally, at each fixed positive grid diameter, the optimal
+distortion tends to the diameter whenever $2\le p=o(\log n)$.
+We compare pairs at distance at most one with pairs at full diameter.
+Their probabilities on rectangles differ by a weighted error of order
+$1/n$. Rounding scalar coordinates at fixed relative precision transfers
+this estimate to distances in $\ell_p$.
+\end{abstract}
+
+\section{The threshold}
+
+For positive integers $m,n$, write
+\[
+ G_{m,n}=\{0,\ldots,m-1\}^n,\qquad
+ d(x,y)=\max_{1\le i\le n}|x_i-y_i|.
+\]
+For a finite metric space $X$ and a real $2\le p<\infty$, let $c_p(X)$
+be the infimum of $\dist(f)=\operatorname{Lip}(f)\operatorname{Lip}(f^{-1})$
+over injections $f:X\to\ell_p$ into the real sequence space.
+Use distortion one for a singleton. Set
+\[
+ p_\alpha(X)=\inf\{p\ge2:c_p(X)<\alpha\}.
+\]
+Eskenazis, Mendel and Naor proved a logarithmic lower bound on
+$p_\alpha(G_{m,n})$ when $m\ge C\alpha$ for a sufficiently large
+universal constant $C$ \cite[Corollary~11]{EMN}. They asked whether
+the change from two to logarithmic growth occurs in one step.
+
+\begin{theorem}\label{thm:jump}
+For all integers $\alpha\ge2$ and $m,n\ge1$ we have
+\begin{align*}
+ p_\alpha(G_{m,n})&=2 &&(m\le\alpha+1),\\
+ \max\left\{2,\frac{\log n}{25\log\alpha}\right\}
+ &\le p_\alpha(G_{m,n})\le
+ \max\left\{2,\frac{\log n}{\log\alpha}\right\}
+ &&(m\ge\alpha+2).
+\end{align*}
+\end{theorem}
+
+Thus the threshold in \cite[Question~12]{EMN} is $m_0=\alpha+2$
+with $n_0=1$. We count points per axis as in the grid definition
+in \cite[Section~1.3]{EMN}, translating the grid by one.
+In units of diameter the threshold is $\alpha+1$.
+The suggested value $\alpha$ fails in either convention.
+Indeed, even at diameter $\alpha$ the strict inequality in the
+definition of $p_\alpha$ holds for $p=2$.
+
+To see this, put $D=m-1$. For $D=0,1$ the conclusion follows from
+the singleton convention and an equilateral embedding, respectively.
+For $2\le D\le\alpha$, form the graph on the $N=m^n$ vertices of
+$G_{m,n}$ with an edge for each unordered pair at distance one.
+Use orthonormal coordinates indexed by all edges and vertices. Map
+each vertex $x$ to
+\[
+ v_x=\sum_{e\ni x} w_e+\sqrt{N-\deg(x)}\,w_x,
+\]
+where $w_u$ denotes the coordinate vector indexed by $u$.
+All squared norms are $N$. Distinct vertices have inner product
+one on edges and zero otherwise. The Lipschitz constant is
+$\sqrt{2N-2}$, since all other pairs have distance at least two in
+the grid and image distance $\sqrt{2N}$. The inverse Lipschitz
+constant is $D/\sqrt{2N}$, attained on a diameter pair.
+Thus the distortion is $D\sqrt{1-1/N}<\alpha$.
+
+For the upper bound on $p_\alpha$, the identity into $\ell_p^n$
+has distortion at most $n^{1/p}$. Take any real
+$p>\max\{2,\log n/\log\alpha\}$ and then take the infimum.
+The rest of the paper proves the lower bound.
+
+\section{Two laws on pairs of grid points}
+
+Fix $D,n\ge1$ and put $X=G_{D+1,n}$. Choose independently and uniformly
+\[
+ e\in\{0,\ldots,D-1\}^n,\qquad b,b'\in\{0,1\}^n.
+\]
+Write $\mu$ for the law of $e+b$. For a vector $z$, let $z[i:t]$
+denote replacement of its $i$th coordinate by $t$.
+Independently choose a uniform $i\in\{1,\ldots,n\}$ and a uniform
+$t\in\{0,D\}$. Define the short and long laws $S,L$ of $(x,y)$ by
+\[
+ x=(e+b)[i:t],\qquad
+ y=\begin{cases}
+ (e+b')[i:t] &\text{under }S,\\
+ (e+b')[i:D-t] &\text{under }L.
+ \end{cases}
+\]
+The two laws have the same first marginal and the same second
+marginal. We use $\mu$ as an auxiliary measure. Under $S$ we have
+$d(x,y)\le1$, while under $L$ we have $d(x,y)=D$.
+
+\begin{lemma}\label{lem:rectangles}
+For any $A,B\subseteq X$,
+\[
+ |S(A\times B)-L(A\times B)|
+ \le\frac{D^2}{n}\big(\mu(A)+\mu(B)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For $h:X\to\R$ put
+\[
+ H_i^h(e,t)=\E_b h((e+b)[i:t]),\qquad
+ \Delta_i^h(e)=H_i^h(e,D)-H_i^h(e,0).
+\]
+Here $H_i^h$ ignores the value of $e_i$.
+The adjacent differences satisfy
+\[
+ R_i^h(e)=H_i^h(e,e_i+1)-H_i^h(e,e_i)
+ =2\E_b(2b_i-1)h(e+b).
+\]
+For each fixed $e$ the functions $2b_i-1$ of $b$ are orthonormal.
+Expanding the nonnegative mean square of
+$h(e+b)-\frac12\sum_i R_i^h(e)(2b_i-1)$ gives
+$\sum_i R_i^h(e)^2\le4\E_b h(e+b)^2$.
+Now $\Delta_i^h(e)=\sum_{s=0}^{D-1}R_i^h(e[i:s])$. By Cauchy--Schwarz
+and uniformity of $e_i$,
+\begin{equation}\label{eq:tel}
+ \sum_i\E_e\Delta_i^h(e)^2
+ \le D^2\sum_i\E_e R_i^h(e)^2
+ \le 4D^2\E_\mu h^2.
+\end{equation}
+Conditional independence of $b,b'$ given $e,i,t$ yields
+\[
+ \E_S h(x)g(y)-\E_L h(x)g(y)
+ =\frac{1}{2n}\sum_i\E_e\Delta_i^h(e)\Delta_i^g(e).
+\]
+Use $2|uv|\le u^2+v^2$ and \eqref{eq:tel} with
+$h=\mathbf 1_A$ and $g=\mathbf 1_B$.
+\end{proof}
+
+\section{Comparing real powers}
+
+A scalar coordinate can take values on many different scales.
+For two values of very different magnitude, the $\ell_p$ norm
+of the pair approximates the absolute value of their difference.
+Its $p$th power is a sum of two terms, one for each marginal.
+These terms cancel when comparing the two laws. We will use
+rectangles only for pairs of nearby scales.
+
+Fix a real $p\ge2$ and an integer $K\ge2$. Put $r=1+1/K$ and $M=4K^2+2$.
+For $a\ne0$, round $|a|$ down to the largest power $r^k$,
+$k\in\mathbb Z$, that is at most $|a|$, and restore the sign to
+obtain $\rho(a)$. Put $\rho(0)=0$. Call two rounded values $u,v$
+comparable if both are nonzero and $1/K\le |u/v|\le K$.
+Each nonzero rounded value has at most $M$ comparable values,
+including both signs, since $r^{K^2}\ge 1+K$.
+For $u=\rho(a),v=\rho(b)$ define $q(a,b)\ge0$ by
+\[
+ q(a,b)^p=
+ \begin{cases}
+ |u-v|^p &\text{if $u,v$ are comparable},\\
+ |u|^p+|v|^p &\text{otherwise}.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{eq:round}
+ \big|q(a,b)-|a-b|\big|\le\frac3K(|a|+|b|).
+\end{equation}
+Indeed, replacing $a,b$ with $u,v$ changes their distance by at most
+$(|a|+|b|)/K$. In the second case both $q(a,b)$ and $|u-v|$ lie
+between $\max\{|u|,|v|\}-\min\{|u|,|v|\}$ and $|u|+|v|$.
+The length of this interval is at most $2\max\{|u|,|v|\}/K$.
+
+\begin{lemma}\label{lem:scalar}
+For any $f:X\to\R$ and any real $p\ge2$,
+\[
+ \left|\E_L q(f(x),f(y))^p-\E_S q(f(x),f(y))^p\right|
+ \le\frac{2D^2M}{n}(2K)^p \E_\mu|f|^p.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A_u=\{x:\rho(f(x))=u\}$.
+Subtract $|\rho(f(x))|^p+|\rho(f(y))|^p$ from the integrand
+under both laws. The equal marginals cancel its contribution.
+Only rectangles $A_u\times A_v$ with comparable indices contribute.
+On such a rectangle the remaining integrand is constant, of magnitude
+\[
+ \big||u-v|^p-|u|^p-|v|^p\big|
+ \le (|u|+|v|)^p\le(2K)^p\min\{|u|^p,|v|^p\}.
+\]
+By Lemma~\ref{lem:rectangles} this rectangle contributes at most
+\[
+ \frac{D^2}{n}(2K)^p
+ \big(|u|^p\mu(A_u)+|v|^p\mu(A_v)\big)
+\]
+to the absolute difference. Sum over ordered pairs of indices with
+nonempty classes. Each index occurs at most $M$ times in each
+position, and $\sum_u |u|^p\mu(A_u)\le\E_\mu|f|^p$.
+\end{proof}
+
+\begin{proposition}\label{prop:dist}
+For all integers $D,n\ge1$, $K\ge2$ and real $p\ge2$,
+\[
+ c_p(G_{D+1,n})\ge
+ \frac{D}{1+12D/K+2KD\big(2D^2(4K^2+2)/n\big)^{1/p}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Translate and rescale an arbitrary embedding $F=(f_j)_j$ so that
+$F(0)=0$ and $\operatorname{Lip}(F)=1$. Then $\norm{F(x)}_p\le D$.
+Set
+\[
+ Q(x,y)=\left(\sum_j q(f_j(x),f_j(y))^p\right)^{1/p}.
+\]
+By \eqref{eq:round} and the triangle inequality in $\ell_p$,
+\[
+ \big|Q(x,y)-\norm{F(x)-F(y)}_p\big|
+ \le\frac3K\big(\norm{F(x)}_p+\norm{F(y)}_p\big)\le\frac{6D}K.
+\]
+In particular $Q$ is finite. Summing Lemma~\ref{lem:scalar}
+over $j$, first over finitely many coordinates and then passing
+to the limit in the nonnegative sums, gives
+\[
+ \E_L Q^p\le \E_S Q^p+\frac{2D^2M}n(2KD)^p.
+\]
+Under $L$ the image distance is at least $D/\dist(F)$,
+and under $S$ it is at most one. Consequently
+\begin{align*}
+ \frac{D}{\dist(F)}
+ &\le\frac{6D}K+(\E_L Q^p)^{1/p}\\
+ &\le\frac{6D}K+(\E_S Q^p)^{1/p}
+       +2KD\left(\frac{2D^2M}n\right)^{1/p}\\
+ &\le 1+\frac{12D}K+2KD\left(\frac{2D^2M}n\right)^{1/p}.
+\end{align*}
+Taking the infimum of the resulting lower bound on $\dist(F)$
+proves the proposition.
+\end{proof}
+
+For fixed $D\ge1$ and $2\le p=p(n)=o(\log n)$, the last term of
+the denominator tends to zero for every fixed $K$. Letting $K$
+increase then gives $\liminf_n c_{p(n)}(G_{D+1,n})\ge D$.
+Mapping the vertices to distinct coordinate vectors gives the
+matching upper bound $D$ for every $n$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:jump}]
+Suppose $m\ge\alpha+2$ and $c_p(G_{m,n})<\alpha$.
+Restrict to $G_{D+1,n}$ with $D=\alpha+1$, so
+$c_p(G_{D+1,n})<\alpha$. Put $K=32\alpha D$ and $M=4K^2+2$.
+By Proposition~\ref{prop:dist},
+\[
+ 1+\frac1\alpha=\frac D\alpha
+ <1+\frac{12D}K+2KD\left(\frac{2D^2M}n\right)^{1/p}.
+\]
+Since $12D/K<1/(2\alpha)$, this implies
+\[
+ n<2D^2M(4K\alpha D)^p
+ \le\left(4K\alpha D\sqrt{2D^2M}\right)^p.
+\]
+As $D\le2\alpha$, $K\le64\alpha^2$ and $\sqrt{2M}\le4K$,
+the base on the right is at most
+$16K^2\alpha D^2\le2^{18}\alpha^7\le\alpha^{25}$.
+Thus every admissible $p$ exceeds $\log n/(25\log\alpha)$.
+Taking the infimum yields the asserted weak inequality.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean~4 project's README identifies the statements
+checked by the kernel and gives the commands for reproducing the checks.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the manuscript
+and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{EMN}
+A.~Eskenazis, M.~Mendel and A.~Naor,
+\emph{Nonpositive curvature is not coarsely universal},
+Invent. Math. \textbf{217} (2019), 833--886.
+\href{https://doi.org/10.1007/s00222-019-00878-1}{doi:10.1007/s00222-019-00878-1}.
+See \href{https://arxiv.org/abs/1808.02179v2}{arXiv:1808.02179v2},
+Section~1.3 and Question~12.
+\end{thebibliography}
+\end{document}
