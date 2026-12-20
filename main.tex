@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=29mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Siyuan Li},pdftitle={The exact grid threshold for embeddings into lp}}
 \setlength{\emergencystretch}{2em}
@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-For integer $\alpha\ge2$, how many points per axis force a grid in
+For an integer $\alpha\ge2$, how many points per axis force a grid in
 $\ell_\infty^n$ to require $p$ of order $\log n$ for an embedding into
 $\ell_p$ with distortion strictly less than $\alpha$?
 We prove that the first such grid has $\alpha+2$ points per axis.
@@ -89,11 +89,25 @@ Thus the distortion is $D\sqrt{1-1/N}<\alpha$.
 For the upper bound on $p_\alpha$, the identity into $\ell_p^n$
 has distortion at most $n^{1/p}$. Take any real
 $p>\max\{2,\log n/\log\alpha\}$ and then take the infimum.
-The rest of the paper proves the lower bound.
+
+It remains to prove the lower bound. Consider first the smallest
+grid to which it applies, of diameter $D=\alpha+1$. Normalize the embedding
+to have Lipschitz constant exactly one. If its distortion is less
+than $\alpha$, every pair at distance $D$ must map to a pair at
+distance greater than $1+1/\alpha$. Pairs at distance at most one
+stay within distance one. We will choose a distribution on each
+kind of pair and show that for small $p$ the two $L_p$ norms of
+the image distance cannot be this far apart.
 
 \section{Two laws on pairs of grid points}
 
-Fix $D,n\ge1$ and put $X=G_{D+1,n}$. Choose independently and uniformly
+We now allow any $D,n\ge1$ and put $X=G_{D+1,n}$. Start with
+two random vertices of the same unit cube. In one randomly chosen
+coordinate move them to the same end of the grid or to opposite
+ends. The two choices give very different distances, but the next
+lemma shows how little they differ on any rectangle.
+
+Choose independently and uniformly
 \[
  e\in\{0,\ldots,D-1\}^n,\qquad b,b'\in\{0,1\}^n.
 \]
@@ -280,8 +294,10 @@ Taking the infimum yields the asserted weak inequality.
 \end{proof}
 
 \paragraph{Verification.}
-The accompanying Lean~4 project's README identifies the statements
-checked by the kernel and gives the commands for reproducing the checks.
+The Lean~4 project proves the threshold in both conventions,
+including uniqueness, with a positive constant in the logarithmic
+lower bound. The explicit factor $1/25$ and the limit for fixed
+diameter are proved here only.
 
 \paragraph{AI disclosure.}
 Siyuan Li set the research goals and acceptance criteria.

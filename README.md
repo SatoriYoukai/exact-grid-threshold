@@ -59,11 +59,13 @@ small-grid construction. The paper uses coordinates indexed by vertices
 and unit edges. Both constructions give a strict improvement at the
 critical diameter.
 
-With GNU Coreutils, Tectonic, Elan, Git and network access, run
+With GNU Coreutils, pdfLaTeX with the AMS packages, geometry and hyperref,
+Elan, Git and network access, run
 
 ~~~sh
 sha256sum -c SHA256SUMS
-tectonic main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
 cd lean
 sha256sum -c SHA256SUMS
 lake exe cache get
@@ -71,8 +73,8 @@ lake build GridJump
 lake env lean Audit.lean
 ~~~
 
-A regenerated PDF may have different metadata. The supplied PDF was built
-using Tectonic 0.17.0.
+The supplied PDF was built with pdfLaTeX. A regenerated PDF may have
+different metadata.
 
 ## Disclosure
 
